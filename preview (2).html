@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MC Mod Studio</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#121212;
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:40px;
+    background:#1e1e1e;
+}
+
+.hero{
+    text-align:center;
+    padding:50px 20px;
+}
+
+.options{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:#202020;
+    border-radius:12px;
+    padding:25px;
+    width:320px;
+    box-shadow:0 0 10px rgba(0,0,0,.4);
+}
+
+button{
+    padding:10px 16px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.green{
+    background:#4CAF50;
+    color:white;
+}
+
+.blue{
+    background:#2196F3;
+    color:white;
+}
+
+.downloads{
+    text-align:center;
+    padding:40px;
+}
+
+.mod-card{
+    background:#202020;
+    display:inline-block;
+    padding:20px;
+    border-radius:10px;
+}
+
+canvas{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>MC Mod Studio</h1>
+    <p>Create Minecraft mods yourself or with AI assistance</p>
+</header>
+
+<section class="hero">
+    <h2>Choose Your Creation Method</h2>
+</section>
+
+<section class="options">
+
+    <div class="card">
+        <h2>🛠 Code It Yourself</h2>
+        <p>Write Java code and build your own Minecraft mods.</p>
+        <button class="green">Open Editor</button>
+    </div>
+
+    <div class="card">
+        <h2>🤖 AI Partner</h2>
+        <p>Describe your mod idea and get coding suggestions.</p>
+
+        <textarea id="prompt"
+            placeholder="Example: Add a dragon sword"
+            style="width:100%;height:100px;"></textarea>
+
+        <button class="blue" onclick="generateAI()">
+            Generate Idea
+        </button>
+
+        <p id="result"></p>
+    </div>
+
+</section>
+
+<section class="downloads">
+    <h2>Example Mod Download</h2>
+
+    <div class="mod-card">
+        <h3>Dragon Sword Mod</h3>
+
+        <a href="mods/DragonSwordMod.jar" download>
+            <button class="green">
+                Download .JAR
+            </button>
+        </a>
+
+        <br><br>
+
+        <button class="blue" onclick="downloadPreview()">
+            Download Preview PNG
+        </button>
+    </div>
+</section>
+
+<canvas id="preview" width="600" height="300"></canvas>
+
+<script>
+function generateAI(){
+    const prompt =
+        document.getElementById("prompt").value;
+
+    document.getElementById("result").innerText =
+        "AI Suggestion: Create a custom weapon called '" +
+        prompt +
+        "' with crafting recipes and special abilities.";
+}
+
+function downloadPreview(){
+
+    const canvas =
+        document.getElementById("preview");
+
+    const ctx =
+        canvas.getContext("2d");
+
+    ctx.fillStyle="#1e1e1e";
+    ctx.fillRect(0,0,600,300);
+
+    ctx.fillStyle="#4CAF50";
+    ctx.font="40px Arial";
+    ctx.fillText("Dragon Sword Mod",50,120);
+
+    ctx.fillStyle="white";
+    ctx.font="22px Arial";
+    ctx.fillText(
+        "Minecraft Mod Preview Card",
+        50,
+        180
+    );
+
+    const link =
+        document.createElement("a");
+
+    link.download = "DragonSwordModPreview.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+}
+</script>
+
+</body>
+</html>
